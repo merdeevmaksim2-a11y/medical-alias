@@ -2,436 +2,301 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#090d16">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MedAlias">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='120' fill='%23090d16'/%3E%3Crect x='36' y='36' width='440' height='440' rx='96' fill='%23131b2b' stroke='url(%23g)' stroke-width='14'/%3E%3Cpath d='M256 150v212M150 256h212' stroke='url(%23g)' stroke-width='44' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='120' fill='%23090d16'/%3E%3Crect x='36' y='36' width='440' height='440' rx='96' fill='%23131b2b' stroke='url(%23g)' stroke-width='14'/%3E%3Cpath d='M256 150v212M150 256h212' stroke='url(%23g)' stroke-width='44' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>Medical Alias — медицинская игра</title>
 <style>
-:root{color-scheme:dark;--bg:#101827;--panel:#182438;--panel2:#202f46;--line:#304158;--text:#f3f6fb;--muted:#a9b7c9;--accent:#38bdf8;--green:#34d399;--red:#fb7185}
-*{box-sizing:border-box}html,body{-webkit-tap-highlight-color:transparent}body{margin:0;background:radial-gradient(ellipse at top,#1d3450 0,#101827 55%);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;overscroll-behavior-y:contain}
-main{width:min(760px,100%);margin:auto;padding:22px 16px 44px}.brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:800}.brand h1{font-size:clamp(27px,6vw,38px);margin:2px 0 0;letter-spacing:-.04em}.logo{font-size:38px}
-.card{background:rgba(24,36,56,.94);border:1px solid var(--line);border-radius:19px;padding:17px;margin:12px 0;box-shadow:0 12px 32px #0002}.card h2{font-size:17px;margin:0 0 13px}.muted{color:var(--muted)}label{display:block;color:var(--muted);font-size:13px;margin:10px 0}input,select{display:block;width:100%;margin-top:6px;padding:12px;border-radius:11px;border:1px solid var(--line);background:#101b2b;color:var(--text);font:inherit}button{font:inherit;font-weight:750;border:0;border-radius:12px;padding:12px 15px;cursor:pointer;transition:transform .08s,filter .15s}button:active{transform:scale(.98)}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--accent);color:#062033}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.success{background:var(--green);color:#06251c}.danger{background:#4b2634;color:#ffe0e7}.full{width:100%}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#101b2b;border:1px solid var(--line);color:var(--muted);padding:8px 11px;border-radius:30px;font-size:13px}.chip.on{background:#12364b;border-color:var(--accent);color:#e5f7ff}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.scores{display:grid;grid-template-columns:1fr 1fr;gap:10px}.scorebox{text-align:center}.scorebox .num{font-size:35px;font-weight:850;font-variant-numeric:tabular-nums}.scorebox.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.timer{font-size:26px;font-weight:850;font-variant-numeric:tabular-nums;transition:color .3s}.bar{height:8px;background:#0d1725;border-radius:10px;overflow:hidden;margin-top:9px}.bar span{display:block;height:100%;background:var(--accent);width:100%;transition:width .25s}.wordbox{text-align:center;padding:27px 12px}.category{font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:800}.word{font-size:clamp(29px,8vw,48px);font-weight:900;letter-spacing:-.035em;line-height:1.12;margin:18px 0;overflow-wrap:anywhere}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none!important}.center{text-align:center}.result{font-size:24px;font-weight:850}.tiny{font-size:12px}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
-.cat-wrap{max-height:260px;overflow-y:auto;padding-right:6px;margin-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.cat-wrap::-webkit-scrollbar{width:8px}.cat-wrap::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
-.skipped-box{background:#101b2b;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;text-align:left;font-size:14px}
-.skipped-box strong{display:block;margin-bottom:8px;color:var(--accent);font-size:13px;letter-spacing:.08em}
-.skipped-box .sk{display:inline-block;background:#1a2b40;border:1px solid #2a3d55;border-radius:8px;padding:4px 9px;margin:3px;font-size:13px;color:var(--text)}
-.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.toggle-row:last-child{border-bottom:0}
-.switch{position:relative;width:46px;height:26px;flex-shrink:0}.switch input{opacity:0;width:0;height:0}.slider{position:absolute;cursor:pointer;inset:0;background:#0d1725;border:1px solid var(--line);border-radius:30px;transition:.2s}.slider:before{content:"";position:absolute;height:18px;width:18px;left:3px;top:3px;background:var(--muted);border-radius:50%;transition:.2s}.switch input:checked+.slider{background:#12364b;border-color:var(--accent)}.switch input:checked+.slider:before{transform:translateX(20px);background:var(--accent)}
-.hist-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#101b2b;border:1px solid var(--line);border-radius:10px;margin:6px 0;font-size:14px}
-.hist-row .names{color:var(--muted);font-size:12px}.hist-row .sc{font-weight:850;font-variant-numeric:tabular-nums}
-.lb-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#101b2b;border:1px solid var(--line);border-radius:10px;margin:6px 0;font-size:15px}
-.lb-row .rank{width:26px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
-.lb-row .name{flex:1;font-weight:750}
-.lb-row .score{font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}
-.lb-section{margin:14px 0}.lb-section h3{font-size:13px;letter-spacing:.08em;color:var(--accent);margin:0 0 8px;font-weight:800}
+:root{color-scheme:dark;--bg:#090d16;--bg2:#0e1524;--panel:rgba(19,27,43,.82);--panel-solid:#131b2b;--panel2:#1b263b;--line:rgba(148,163,184,.16);--line-strong:rgba(148,163,184,.28);--text:#f4f7fb;--muted:#94a3b8;--accent:#38bdf8;--accent2:#0ea5e9;--green:#10b981;--green-soft:rgba(16,185,129,.16);--red:#f43f5e;--red-soft:rgba(244,63,94,.16);--amber:#f59e0b;--blue-soft:rgba(56,189,248,.16);--radius:22px;--shadow:0 18px 44px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{margin:0;padding:0;min-height:100%;overscroll-behavior-y:contain}
+body{background:radial-gradient(1000px 500px at 50% -10%, rgba(14,165,233,.18), transparent 60%),radial-gradient(700px 400px at 85% 15%, rgba(16,185,129,.10), transparent 55%),var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Inter,system-ui,sans-serif;min-height:100dvh;user-select:none}
+input,select,textarea{user-select:text}
+main{width:min(720px,100%);margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(44px + env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.brand-left{display:flex;align-items:center;gap:13px}
+.logo-badge{width:48px;height:48px;border-radius:15px;flex-shrink:0;background:linear-gradient(135deg,rgba(14,165,233,.22),rgba(16,185,129,.18));border:1px solid rgba(56,189,248,.35);display:grid;place-items:center;box-shadow:0 8px 24px rgba(14,165,233,.18), inset 0 1px 0 rgba(255,255,255,.15)}
+.logo-badge svg{width:26px;height:26px}
+.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--accent);font-weight:800;text-transform:uppercase}
+.brand h1{font-size:clamp(22px,5.5vw,28px);margin:1px 0 0;letter-spacing:-.03em;line-height:1.1;font-weight:850}
+.brand .sub{font-size:13px;color:var(--muted);margin-top:2px}
+.header-pill{font-size:11px;font-weight:750;color:var(--accent);background:var(--blue-soft);border:1px solid rgba(56,189,248,.28);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.card{background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:11px 0;box-shadow:var(--shadow)}
+.card h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.muted{color:var(--muted)}.tiny{font-size:12px}.center{text-align:center}.hidden{display:none!important}
+label{display:block;color:var(--muted);font-size:12px;font-weight:650;margin:8px 0 0}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(9,13,22,.7);color:var(--text);font:inherit;font-weight:650;outline:none;transition:border-color .15s, box-shadow .15s;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+textarea{min-height:60px;font-weight:600}
+button{font:inherit;font-weight:750;border:0;border-radius:14px;padding:13px 16px;cursor:pointer;transition:transform .08s, filter .15s, opacity .15s, border-color .15s, background .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:active{transform:scale(.975)}button:disabled{opacity:.4;cursor:not-allowed}
+.primary{background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#041926;box-shadow:0 10px 26px rgba(14,165,233,.28), inset 0 1px 0 rgba(255,255,255,.35)}
+.secondary{background:rgba(27,38,59,.85);color:var(--text);border:1px solid var(--line)}
+.secondary:hover{border-color:var(--line-strong)}
+.success{background:linear-gradient(135deg,#34d399,#10b981);color:#032117;box-shadow:0 10px 24px rgba(16,185,129,.25), inset 0 1px 0 rgba(255,255,255,.3)}
+.danger{background:rgba(244,63,94,.14);color:#fecdd3;border:1px solid rgba(244,63,94,.32)}
+.full{width:100%}
 .row-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg-btn{background:rgba(9,13,22,.65);border:1px solid var(--line);color:var(--muted);padding:12px 10px;border-radius:14px;font-size:13px;font-weight:750;text-align:center;flex-direction:column;gap:4px}
+.seg-btn small{font-size:11px;font-weight:500;opacity:.8}
+.seg-btn.on{background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(16,185,129,.12));border-color:var(--accent);color:#e0f2fe;box-shadow:inset 0 0 0 1px rgba(56,189,248,.35)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(9,13,22,.65);border:1px solid var(--line);color:var(--muted);padding:9px 13px;border-radius:999px;font-size:13px;font-weight:650}
+.chip.on{background:rgba(14,165,233,.18);border-color:var(--accent);color:#e0f2fe;box-shadow:0 0 0 1px rgba(56,189,248,.2)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.toggle-row:last-child{border-bottom:0;padding-bottom:2px}
+.toggle-row:first-child{padding-top:2px}
+.switch{position:relative;width:48px;height:28px;flex-shrink:0;margin:0}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.slider{position:absolute;cursor:pointer;inset:0;background:#0b1220;border:1px solid var(--line-strong);border-radius:999px;transition:.2s}
+.slider:before{content:"";position:absolute;height:20px;width:20px;left:3px;top:3px;background:var(--muted);border-radius:50%;transition:.2s}
+.switch input:checked+.slider{background:rgba(14,165,233,.3);border-color:var(--accent)}
+.switch input:checked+.slider:before{transform:translateX(20px);background:var(--accent)}
+.cat-wrap{max-height:190px;overflow-y:auto;padding:2px 4px 4px 0;margin-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.cat-wrap::-webkit-scrollbar{width:6px}
+.cat-wrap::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:8px}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.scorebox{position:relative;text-align:center;padding:14px 10px;margin:0;overflow:hidden;transition:border-color .25s, box-shadow .25s, transform .25s}
+.scorebox .team-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+#box0 .team-dot{background:var(--accent)}
+#box1 .team-dot{background:var(--green)}
+.scorebox .tname{font-size:13px;font-weight:750;color:var(--muted)}
+.scorebox .num{font-size:38px;font-weight:900;line-height:1.1;margin:4px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.scorebox .pts{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.scorebox.active{border-color:var(--accent);box-shadow:0 0 0 1px rgba(56,189,248,.45), 0 12px 30px rgba(14,165,233,.18);transform:translateY(-1px)}
+#box1.active{border-color:var(--green);box-shadow:0 0 0 1px rgba(16,185,129,.45), 0 12px 30px rgba(16,185,129,.16)}
+.turn-badge{position:absolute;top:8px;right:10px;font-size:9px;font-weight:850;letter-spacing:.1em;padding:3px 7px;border-radius:999px;background:rgba(56,189,248,.2);color:var(--accent);display:none}
+#box1 .turn-badge{background:rgba(16,185,129,.2);color:#34d399}
+.scorebox.active .turn-badge{display:block}
+.timer-card{padding:14px 16px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.turn-title{font-size:14px;font-weight:800;color:var(--muted)}
+.turn-title strong{color:var(--text)}
+.turn-roster{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
+.timer{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.03em;transition:color .25s, transform .25s}
+.timer.warn{color:var(--red);animation:pulseTimer .8s infinite}
+@keyframes pulseTimer{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.bar{height:6px;background:rgba(255,255,255,.07);border-radius:999px;overflow:hidden;margin-top:10px}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--accent));width:100%;transition:width .25s linear;border-radius:999px}
+.bar.warn span{background:var(--red)}
+.wordbox{position:relative;text-align:center;padding:32px 18px 26px;margin:12px 0;background:linear-gradient(180deg,rgba(25,36,58,.92),rgba(15,23,38,.96));border:1px solid rgba(148,163,184,.2);overflow:hidden}
+.wordbox:before{content:"";position:absolute;inset:0;background:radial-gradient(400px 160px at 50% 0%, rgba(56,189,248,.12), transparent 70%);pointer-events:none}
+.wordbox.anim{animation:cardIn .22s ease-out}
+@keyframes cardIn{from{opacity:.35;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.category{display:inline-block;font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:850;text-transform:uppercase;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.25);padding:5px 11px;border-radius:999px;margin-bottom:16px}
+.word{font-size:clamp(30px,8.5vw,48px);font-weight:900;letter-spacing:-.035em;line-height:1.14;margin:4px 0 18px;overflow-wrap:anywhere;background:linear-gradient(180deg,#fff,#cbd5e1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.rule-hint{font-size:13px;color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions button{padding:16px 12px;font-size:15px;border-radius:16px}
+.actions svg{width:18px;height:18px}
 .grid5{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
-.word5{background:rgba(24,36,56,.94);border:2px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;transition:all .15s}
+.word5{position:relative;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:14px 12px;text-align:center;transition:all .18s ease;box-shadow:0 8px 20px rgba(0,0,0,.25);user-select:none}
 .word5:nth-child(5){grid-column:1 / -1}
-.word5 .w-cat{font-size:10px;letter-spacing:.14em;color:var(--accent);font-weight:800;margin-bottom:5px;text-transform:uppercase}
-.word5 .w-text{font-size:15px;font-weight:850;line-height:1.2;margin-bottom:10px;overflow-wrap:anywhere}
-.word5 .w-btns{display:flex;gap:6px}
-.word5 .w-btns button{flex:1;padding:8px 4px;font-size:15px;border-radius:9px;font-weight:900}
-.word5.guessed{background:#0e3a2a;border-color:var(--green)}
-.word5.guessed .w-btns{display:none}
-.word5.skipped{background:#3a1620;border-color:var(--red);opacity:.65}
-.word5.skipped .w-btns{display:none}
-.word5 .w-mark{font-size:28px;font-weight:900;line-height:1}
-@media(max-width:430px){main{padding:16px 12px 30px}.card{padding:14px}.actions button{padding:12px 8px}}
+.word5 .w-cat{font-size:10px;letter-spacing:.12em;color:var(--accent);font-weight:800;margin-bottom:6px;text-transform:uppercase}
+.word5 .w-text{font-size:16px;font-weight:850;line-height:1.25;margin-bottom:12px;overflow-wrap:anywhere}
+.word5 .w-btns{display:flex;gap:8px}
+.word5 .w-btns button{flex:1;padding:10px 6px;font-size:16px;border-radius:11px;font-weight:900}
+.word5.guessed{background:linear-gradient(180deg,rgba(16,185,129,.2),rgba(16,185,129,.08));border-color:var(--green);transform:scale(.98)}
+.word5.guessed .w-btns,.word5.skipped .w-btns{display:none}
+.word5.skipped{background:linear-gradient(180deg,rgba(244,63,94,.2),rgba(244,63,94,.08));border-color:var(--red);opacity:.78;transform:scale(.98)}
+.word5 .w-mark{font-size:28px;font-weight:900;line-height:1;margin-top:4px}
+.word5.guessed .w-mark{color:#34d399}
+.word5.skipped .w-mark{color:#fb7185}
+.between-icon{font-size:46px;margin-bottom:6px}
+.between-scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.between-score{padding:16px 12px;background:rgba(9,13,22,.65);border:1.5px solid var(--line);border-radius:16px;text-align:center;transition:all .25s}
+.between-score.played{border-color:var(--accent);background:linear-gradient(180deg,rgba(56,189,248,.15),rgba(56,189,248,.04));box-shadow:0 0 0 1px rgba(56,189,248,.3), 0 8px 20px rgba(14,165,233,.16)}
+.between-score.other{border-color:var(--green);background:linear-gradient(180deg,rgba(16,185,129,.15),rgba(16,185,129,.04));box-shadow:0 0 0 1px rgba(16,185,129,.3), 0 8px 20px rgba(16,185,129,.16)}
+.between-score .bs-name{font-size:12px;font-weight:750;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}
+.between-score .bs-num{font-size:34px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.between-score .bs-label{font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:.06em}
+.between-score .bs-delta{font-size:12px;font-weight:800;color:var(--green);margin-top:4px}
+.skipped-box{background:rgba(9,13,22,.65);border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin:12px 0;text-align:left;font-size:14px}
+.skipped-box strong{display:block;margin-bottom:8px;color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.skipped-box .sk{display:inline-block;background:rgba(27,38,59,.85);border:1px solid var(--line-strong);border-radius:9px;padding:5px 10px;margin:3px;font-size:13px;color:var(--text)}
+.winner-banner{font-size:22px;font-weight:900;margin:6px 0 14px;background:linear-gradient(90deg,#38bdf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hist-row,.lb-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;background:rgba(9,13,22,.6);border:1px solid var(--line);border-radius:13px;margin:7px 0;font-size:14px}
+.hist-row .names{color:var(--muted);font-size:12px}
+.hist-row .sc{font-weight:850;font-variant-numeric:tabular-nums;font-size:15px}
+.lb-row .rank{width:26px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
+.lb-row .name{flex:1;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-row .score{font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}
+.lb-section{margin:14px 0}
+.lb-section h3{font-size:11px;letter-spacing:.1em;color:var(--accent);margin:0 0 8px;font-weight:850;text-transform:uppercase}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px;opacity:.7}
+@media(max-width:420px){main{padding-left:12px;padding-right:12px}.card{padding:14px}.actions button{padding:14px 8px}.between-score .bs-num{font-size:28px}}
 </style>
 </head>
 <body>
 <main>
-<header class="brand"><div><div class="eyebrow">МЕДИЦИНСКАЯ ИГРА ДЛЯ КОМАНД</div><h1>Medical Alias</h1><div class="muted">Объясни. Угадай. Победи.</div></div><div class="logo">🩺</div></header>
+<header class="brand">
+  <div class="brand-left">
+    <div class="logo-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="url(#gradLogo)" stroke-width="2.6" stroke-linecap="round">
+        <defs><linearGradient id="gradLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+    </div>
+    <div>
+      <div class="eyebrow">Клиническая игра для команд</div>
+      <h1>Medical Alias</h1>
+      <div class="sub">Объясни. Угадай. Победи.</div>
+    </div>
+  </div>
+  <div class="header-pill" id="dbPill">1900+ терминов</div>
+</header>
 
 <section id="setup">
- <div class="card">
-  <h2>🎮 Режим игры</h2>
-  <label>Формат<select id="mode">
-    <option value="duel">Две команды — по одному слову</option>
-    <option value="solo5">5 слов подряд — один ведущий</option>
-  </select></label>
- </div>
- <div class="card">
-  <h2>⚔️ Команды</h2>
-  <div class="grid2">
-    <label><span id="team1Label">Команда 1</span><input id="team1" value="Анатомы" maxlength="24"></label>
-    <label id="team2Label"><span>Команда 2</span><input id="team2" value="Хирурги" maxlength="24"></label>
+  <div class="card">
+    <h2>Режим игры</h2>
+    <div class="seg" id="modeSeg">
+      <button type="button" class="seg-btn on" data-mode="duel">⚔️<small>2 команды · по слову</small></button>
+      <button type="button" class="seg-btn" data-mode="solo5">🎯<small>5 слов подряд</small></button>
+    </div>
   </div>
-  <h2>⏱ Время на раунд</h2><div class="chips" id="durations"><button class="chip" data-time="30">30 секунд</button><button class="chip on" data-time="60">60 секунд</button><button class="chip" data-time="90">90 секунд</button><button class="chip" data-time="120">120 секунд</button></div>
-  <label>Уровень сложности<select id="level"><option value="all">Все уровни</option><option value="easy">Начальный</option><option value="medium">Средний</option><option value="hard">Продвинутый</option></select></label>
- </div>
- <div class="card">
-  <h2>⚙️ Настройки</h2>
-  <div class="toggle-row"><div><div>Звуковые сигналы</div><div class="muted tiny">Угадал / пропустил / время</div></div><label class="switch"><input type="checkbox" id="soundOn" checked><span class="slider"></span></label></div>
-  <div class="toggle-row"><div><div>Озвучивать слово</div><div class="muted tiny">Голос читает термин (ru-RU)</div></div><label class="switch"><input type="checkbox" id="voiceOn"><span class="slider"></span></label></div>
-  <div class="toggle-row"><div><div>Автоматически озвучивать</div><div class="muted tiny">Читать слово при появлении</div></div><label class="switch"><input type="checkbox" id="autoVoice"><span class="slider"></span></label></div>
- </div>
- <div class="card"><h2>📚 Категории <span class="muted tiny" id="catCount"></span></h2><div class="cat-wrap"><div class="chips" id="categories"></div></div><p class="muted tiny">Выбери одну или несколько категорий. Кнопка «Все категории» включает всю базу.</p><button class="secondary" id="allCats">Снять выбор со всех</button></div>
- <button class="primary full" id="start" style="font-size:18px;padding:15px">Начать игру ▶</button>
- <div class="row-btns">
-  <button class="secondary" id="exportBtn">📥 Экспорт базы</button>
-  <button class="secondary" id="historyBtn">🏆 История</button>
- </div>
- <div class="row-btns">
-  <button class="secondary" id="leaderBtn">🏅 Табло лидеров</button>
-  <button class="secondary" id="installBtn" style="display:none">📲 Установить</button>
- </div>
- <p class="muted tiny center">Правило: нельзя произносить само слово, его части или однокоренные слова.</p>
+
+  <div class="card">
+    <h2>Команды и игроки</h2>
+    <div class="grid2" id="teamsGrid">
+      <div id="team1Wrap">
+        <label id="team1Label">Команда 1</label>
+        <input id="team1" value="Анатомы" maxlength="24" autocomplete="off">
+        <label id="players1Label">Игроки</label>
+        <textarea id="players1" rows="3" placeholder="Иван, Мария, Пётр" autocomplete="off"></textarea>
+      </div>
+      <div id="team2Wrap">
+        <label id="team2Label">Команда 2</label>
+        <input id="team2" value="Хирурги" maxlength="24" autocomplete="off">
+        <label id="players2Label">Игроки</label>
+        <textarea id="players2" rows="3" placeholder="Анна, Дмитрий, Ольга" autocomplete="off"></textarea>
+      </div>
+    </div>
+    <button type="button" class="secondary full" id="randomizeBtn" style="margin-top:10px">🎲 Перемешать игроков между командами</button>
+    <p class="muted tiny" style="margin:8px 0 0">Имена вводи через запятую или с новой строки. Кнопка выше случайно делит всех игроков поровну.</p>
+  </div>
+
+  <div class="card">
+    <h2>Правила раунда</h2>
+    <label style="margin-top:0">Время на раунд</label>
+    <div class="chips" id="durations" style="margin-top:6px">
+      <button type="button" class="chip" data-time="30">30 сек</button>
+      <button type="button" class="chip on" data-time="60">60 сек</button>
+      <button type="button" class="chip" data-time="90">90 сек</button>
+      <button type="button" class="chip" data-time="120">120 сек</button>
+    </div>
+    <label style="margin-top:14px">Уровень сложности</label>
+    <select id="level">
+      <option value="all">Все уровни</option>
+      <option value="easy">Начальный (Easy)</option>
+      <option value="medium">Средний (Medium)</option>
+      <option value="hard">Продвинутый (Hard)</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>Звук и голос</h2>
+    <div class="toggle-row"><div><div>Звуковые сигналы</div><div class="muted tiny">Угадал / пропустил / время</div></div><label class="switch"><input type="checkbox" id="soundOn" checked><span class="slider"></span></label></div>
+    <div class="toggle-row"><div><div>Голос (ru-RU)</div><div class="muted tiny">Включить озвучивание терминов</div></div><label class="switch"><input type="checkbox" id="voiceOn"><span class="slider"></span></label></div>
+    <div class="toggle-row"><div><div>Автоозвучивание</div><div class="muted tiny">Читать слово при появлении</div></div><label class="switch"><input type="checkbox" id="autoVoice"><span class="slider"></span></label></div>
+  </div>
+
+  <div class="card">
+    <h2>Категории <span class="muted tiny" id="catCount"></span></h2>
+    <div class="cat-wrap"><div class="chips" id="categories"></div></div>
+    <p class="muted tiny" style="margin:0 0 10px">Выбери одну или несколько категорий. Кнопка ниже переключает всю базу.</p>
+    <button type="button" class="secondary" id="allCats">Снять выбор со всех</button>
+  </div>
+
+  <button type="button" class="primary full" id="start" style="font-size:18px;padding:17px;border-radius:18px">Начать игру ▶</button>
+
+  <div class="row-btns">
+    <button type="button" class="secondary" id="historyBtn">🏆 История</button>
+    <button type="button" class="secondary" id="leaderBtn">🏅 Лидеры</button>
+  </div>
+  <div class="row-btns">
+    <button type="button" class="secondary" id="exportBtn">📥 Экспорт базы</button>
+    <button type="button" class="secondary" id="installBtn" style="display:none">📲 Установить</button>
+  </div>
+
+  <p class="muted tiny center" style="margin-top:14px">Правило: нельзя произносить само слово, его части или однокоренные слова.</p>
 </section>
 
 <section id="play" class="hidden">
- <div class="scores"><div class="card scorebox" id="box0"><div id="label0">Анатомы</div><div class="num" id="score0">0</div><div class="muted tiny">очков</div></div><div class="card scorebox" id="box1"><div id="label1">Хирурги</div><div class="num" id="score1">0</div><div class="muted tiny">очков</div></div></div>
- <div class="card"><div class="topline"><strong id="turnName">Ход команды</strong><div class="timer" id="timer">01:00</div></div><div class="bar"><span id="bar"></span></div><div class="topline muted tiny" style="margin-top:8px"><span id="round">Раунд 1</span><span id="stats">Угадано: 0 · Пропущено: 0</span></div></div>
- <div class="card wordbox"><div class="category" id="cat">АНАТОМИЯ</div><div class="word" id="word">Гипоксия</div><div class="muted">Объясни термин своей команде, не называя его.</div></div>
- <div class="actions"><button class="danger" id="skip">⏭ Пропустить</button><button class="success" id="correct">✓ Угадали +1</button></div>
- <button class="secondary full" id="end" style="margin-top:10px">Завершить раунд досрочно</button>
+  <div class="scores">
+    <div class="card scorebox" id="box0"><div class="turn-badge">ХОД</div><div class="tname"><span class="team-dot"></span><span id="label0">Анатомы</span></div><div class="num" id="score0">0</div><div class="pts">очков</div></div>
+    <div class="card scorebox" id="box1"><div class="turn-badge">ХОД</div><div class="tname"><span class="team-dot"></span><span id="label1">Хирурги</span></div><div class="num" id="score1">0</div><div class="pts">очков</div></div>
+  </div>
+  <div class="card timer-card">
+    <div class="topline">
+      <div>
+        <div class="turn-title" id="turnName">Ход команды</div>
+        <div class="turn-roster" id="turnRoster"></div>
+      </div>
+      <div class="timer" id="timer">01:00</div>
+    </div>
+    <div class="bar" id="barWrap"><span id="bar"></span></div>
+    <div class="topline muted tiny" style="margin-top:9px"><span id="round">Раунд 1</span><span id="stats">✓ 0 · ✗ 0</span></div>
+  </div>
+  <div class="card wordbox" id="wordCard">
+    <div class="category" id="cat">АНАТОМИЯ</div>
+    <div class="word" id="word">Гипоксия</div>
+    <div class="rule-hint">Объясни термин команде, не называя его</div>
+  </div>
+  <div class="actions">
+    <button type="button" class="danger" id="skip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>Пропустить</button>
+    <button type="button" class="success" id="correct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Угадали +1</button>
+  </div>
+  <button type="button" class="secondary full" id="end" style="margin-top:10px">Завершить раунд досрочно</button>
 </section>
 
 <section id="play5" class="hidden">
- <div class="card">
-  <div class="topline"><strong id="teamName5">Команда</strong><div class="timer" id="timer5">01:00</div></div>
-  <div class="bar"><span id="bar5"></span></div>
-  <div class="topline muted tiny" style="margin-top:8px"><span id="round5">Раунд 1</span><span id="stats5">✓ 0 · ✗ 0</span></div>
- </div>
- <div id="grid5" class="grid5"></div>
- <button class="secondary full" id="end5">Завершить раунд досрочно</button>
+  <div class="card timer-card">
+    <div class="topline">
+      <div><div class="turn-title"><strong id="teamName5">Команда</strong></div><div class="turn-roster" id="roster5"></div></div>
+      <div class="timer" id="timer5">01:00</div>
+    </div>
+    <div class="bar" id="barWrap5"><span id="bar5"></span></div>
+    <div class="topline muted tiny" style="margin-top:9px"><span id="round5">Раунд 1</span><span id="stats5">✓ 0 · ✗ 0</span></div>
+  </div>
+  <div id="grid5" class="grid5"></div>
+  <button type="button" class="secondary full" id="end5">Завершить раунд досрочно</button>
 </section>
 
 <section id="between" class="card center hidden">
- <div style="font-size:40px">⏰</div><h2 id="betweenTitle">Время вышло!</h2><p class="muted" id="betweenText"></p>
- <div class="skipped-box hidden" id="skippedBox"><strong>Пропущенные слова:</strong><div id="skippedWords"></div></div>
- <button class="primary full" id="next">Передать ход следующей команде →</button>
- <button class="secondary full" id="finishNow" style="margin-top:9px">Завершить игру</button>
+  <div class="between-icon">⏰</div>
+  <h2 style="justify-content:center;font-size:18px;letter-spacing:-.02em;color:var(--text);text-transform:none" id="betweenTitle">Время вышло!</h2>
+  <p class="muted" id="betweenText" style="margin:6px 0 4px"></p>
+  <div class="between-scores" id="betweenScores">
+    <div class="between-score" id="bs0">
+      <div class="bs-name" id="bsN0">Анатомы</div>
+      <div class="bs-num" id="bsS0">0</div>
+      <div class="bs-label">очков</div>
+      <div class="bs-delta" id="bsD0"></div>
+    </div>
+    <div class="between-score" id="bs1">
+      <div class="bs-name" id="bsN1">Хирурги</div>
+      <div class="bs-num" id="bsS1">0</div>
+      <div class="bs-label">очков</div>
+      <div class="bs-delta" id="bsD1"></div>
+    </div>
+  </div>
+  <div class="skipped-box hidden" id="skippedBox"><strong id="skippedTitle">Пропущенные слова</strong><div id="skippedWords"></div></div>
+  <button type="button" class="primary full" id="next">Передать ход следующей команде →</button>
+  <button type="button" class="secondary full" id="finishNow" style="margin-top:9px">Завершить игру</button>
 </section>
 
 <section id="finish" class="card center hidden">
- <div style="font-size:45px">🏆</div><h2>Игра завершена!</h2><div class="result" id="winner"></div>
- <div class="scores"><div class="card scorebox"><div id="final0"></div><div class="num" id="fscore0">0</div></div><div class="card scorebox"><div id="final1"></div><div class="num" id="fscore1">0</div></div></div>
- <button class="primary full" id="again">Новая игра ↻</button>
-</section>
-
-<section id="historyScreen" class="card hidden">
- <div class="topline"><h2 style="margin:0">🏆 История игр</h2><button class="secondary" id="backFromHist">← Назад</button></div>
- <div id="historyList"></div>
- <button class="secondary full" id="clearHistory" style="margin-top:10px">Очистить историю</button>
-</section>
-
-<section id="leaderScreen" class="card hidden">
- <div class="topline"><h2 style="margin:0">🏅 Табло лидеров</h2><button class="secondary" id="backFromLb">← Назад</button></div>
- <div id="lbContent"></div>
- <button class="secondary full" id="clearLb" style="margin-top:10px">Очистить табло</button>
-</section>
-
-<div class="footer">Medical Alias · Тренируй медицинскую эрудицию</div>
-</main>
-<script>
-(()=>{
-const $=id=>document.getElementById(id);
-const W=(c,l,...ws)=>ws.map(w=>[c,l,w]);
-const words=[
- ...W('Анатомия','easy','Ключица','Бедренная кость','Диафрагма','Селезёнка','Лопатка','Позвоночник','Череп','Мозг','Сердце','Печень','Почка','Желудок','Кишечник','Трахея','Гортань','Щитовидная железа','Плечо','Колено','Мышца','Кожа','Артерия','Вена','Капилляр'),
- ...W('Анатомия','medium','Гипофиз','Блуждающий нерв','Вилочковая железа','Гипоталамус','Мозжечок','Гиппокамп','Плечевая кость','Локтевая кость','Лучевая кость','Берцовая кость','Двенадцатиперстная кишка','Слепая кишка','Поджелудочная железа','Надпочечник','Мочеточник','Мочевой пузырь','Воротная вена','Сонная артерия','Тройничный нерв','Зрительный нерв','Плечевое сплетение'),
- ...W('Анатомия','hard','Виллизиев круг','Пирамидный путь','Парасимпатическая нервная система','Ретикулярная формация','Спиноталамический путь','Симпатический ствол','Чревный ствол','Пещеристый синус','Венечный синус','Брыжейка','Сальник','Межпозвоночный диск','Дуга аорты','Лёгочный ствол','Верхняя полая вена','Нижняя полая вена','Митральный клапан','Трикуспидальный клапан','Аортальный клапан','Клапан лёгочной артерии'),
- ...W('Терапия','easy','Гипертония','Анемия','Лихорадка','Кашель','Одышка','Тошнота','Рвота','Диарея','Запор','Слабость','Отёк','Сыпь','Изжога','Озноб','Головокружение','Потеря аппетита','Бессонница'),
- ...W('Терапия','medium','Сердечная недостаточность','Гипоксия','Тромбоэмболия','Стенокардия','Сахарный диабет','Ожирение','Подагра','Бронхиальная астма','ХОБЛ','Остеопороз','Дефицит железа','В12-дефицитная анемия','Гемолитическая анемия','Тромбоцитопения','Лейкопения','Лимфопения'),
- ...W('Терапия','hard','ДВС-синдром','Нефротический синдром','Метаболический ацидоз','Синдром Рейно','Синдром Шёгрена','Синдром Марфана','Синдром Элерса — Данлоса','Синдром Бадда — Киари','Синдром Кона','Синдром Кушинга','Синдром Уотерхауса — Фридериксена','Синдром Дресслера','Синдром Гийена — Барре','Синдром Висслера — Фанкони'),
- ...W('Хирургия','easy','Аппендицит','Шов','Скальпель','Пинцет','Зажим','Дренаж','Гипс','Наркоз','Стерилизация','Перевязка','Рана','Ожог','Кровотечение'),
- ...W('Хирургия','medium','Перитонит','Лапароскопия','Некрэктомия','Грыжа','Желчнокаменная болезнь','Киста','Резекция','Ампутация','Трепанация','Пластика','Трансплантация','Шунтирование','Стентирование','Анастомоз'),
- ...W('Хирургия','hard','Эвентрация','Панкреонекроз','Медиастинит','Пневмоторакс','Гемоторакс','Флегмона','Сепсис','Инвагинация','Заворот кишок','Спаечная болезнь','Несостоятельность шва','Лигатурный свищ','Медиастиноскопия'),
- ...W('Кардиология','easy','Инфаркт миокарда','Аритмия','Пульс','Тонометр','Стенокардия','Тахикардия','Брадикардия','Сердцебиение','Обморок'),
- ...W('Кардиология','medium','Фибрилляция предсердий','Стеноз аортального клапана','Митральная недостаточность','Гипертрофия левого желудочка','Экстрасистолия','Блокада сердца','Перикардит','Миокардит','Эндокардит','Артериальная гипертензия','Ишемическая болезнь сердца'),
- ...W('Кардиология','hard','Кардиомиопатия','Тампонада сердца','Синдром Вольффа — Паркинсона — Уайта','Синдром слабости синусового узла','Расслоение аорты','Аневризма аорты','Коарктация аорты','Дефект межпредсердной перегородки','Дефект межжелудочковой перегородки','Открытый артериальный проток'),
- ...W('Неврология','easy','Инсульт','Мигрень','Головная боль','Головокружение','Судороги','Тремор','Онемение','Паралич','Амнезия','Сотрясение мозга'),
- ...W('Неврология','medium','Афазия','Полинейропатия','Эпилепсия','Рассеянный склероз','Болезнь Паркинсона','Болезнь Альцгеймера','Невралгия','Радикулопатия','Менингит','Энцефалит','Внутричерепное давление'),
- ...W('Неврология','hard','Миастения','Экстрапирамидная система','Центральный паралич','Периферический паралич','Атаксия','Апраксия','Агнозия','Дисфазия','Спастичность','Ригидность','Клонус','Синдром Горнера','Синдром Броун-Секара'),
- ...W('Пульмонология','easy','Пневмония','Бронхит','Кашель','Одышка','Хрипы','Мокрота','Плеврит','Пневмоторакс'),
- ...W('Пульмонология','medium','Бронхоэктазы','Плевральный выпот','ХОБЛ','Бронхиальная астма','Эмфизема','Абсцесс лёгкого','Саркоидоз','Туберкулёз','Грипп','ОРВИ'),
- ...W('Пульмонология','hard','Интерстициальное заболевание лёгких','Бронхиальная гиперреактивность','Альвеолярный протеиноз','Лёгочная гипертензия','ТЭЛА','Респираторный дистресс-синдром','Апноэ сна','Синдром Картагенера','Муковисцидоз','Бронхогенная карцинома'),
- ...W('Гастроэнтерология','easy','Гастрит','Изжога','Тошнота','Рвота','Диарея','Запор','Боль в животе','Вздутие','Желтуха'),
- ...W('Гастроэнтерология','medium','Панкреатит','Мальабсорбция','Язвенная болезнь','Желчнокаменная болезнь','Гепатит','Цирроз','Холецистит','Колит','Дивертикулит','Синдром раздражённого кишечника'),
- ...W('Гастроэнтерология','hard','Синдром Золлингера — Эллисона','Портальная гипертензия','Синдром Маллори — Вейса','Синдром Бадда — Киари','Неспецифический язвенный колит','Болезнь Крона','Глютеновая энтеропатия','Пищевод Баррета','Ахалазия кардии','Синдром Жильбера'),
- ...W('Эндокринология','easy','Щитовидная железа','Инсулин','Глюкоза','Гормон','Зоб','Ожирение','Сахарный диабет'),
- ...W('Эндокринология','medium','Гипотиреоз','Тиреотоксикоз','Болезнь Грейвса','Болезнь Хашимото','Синдром Кушинга','Болезнь Аддисона','Акромегалия','Гипогликемия','Гипергликемия','Диабетическая ретинопатия'),
- ...W('Эндокринология','hard','Феохромоцитома','Гиперальдостеронизм','Синдром Кона','Несахарный диабет','Карликовость','Гигантизм','Тиреоидит де Кервена','Медуллярный рак щитовидной железы','Множественная эндокринная неоплазия','Гиперпролактинемия'),
- ...W('Нефрология','easy','Почка','Моча','Отёки','Белок в моче','Кровь в моче','Мочеиспускание','Диализ'),
- ...W('Нефрология','medium','Гломерулонефрит','Пиелонефрит','Почечная недостаточность','Нефротический синдром','Нефритический синдром','Мочекаменная болезнь','Поликистоз почек','Гидронефроз'),
- ...W('Нефрология','hard','Хроническая болезнь почек','Острый канальцевый некроз','Синдром Альпорта','Синдром Гудпасчера','Амилоидоз почек','Тубулоинтерстициальный нефрит','Гемолитико-уремический синдром'),
- ...W('Урология','easy','Мочевой пузырь','Простата','Мочеточник','Цистит','Уретрит','Аденома простаты'),
- ...W('Урология','medium','Простатит','Аденома предстательной железы','Рак простаты','Рак мочевого пузыря','Рак почки','Гидроцеле','Варикоцеле','Фимоз','Баланопостит'),
- ...W('Урология','hard','Эректильная дисфункция','Болезнь Пейрони','Гипоспадия','Эписпадия','Пузырно-мочеточниковый рефлюкс','Нейрогенный мочевой пузырь','Интерстициальный цистит','Травма мочевого пузыря'),
- ...W('Офтальмология','easy','Катаракта','Глаукома','Конъюнктивит','Близорукость','Дальнозоркость','Косоглазие','Ячмень','Дальтонизм'),
- ...W('Офтальмология','medium','Астигматизм','Увеит','Кератит','Ирит','Склерит','Блефарит','Отслойка сетчатки','Макулодистрофия','Пресбиопия'),
- ...W('Офтальмология','hard','Кератоконус','Афакия','Пигментный ретинит','Диабетическая ретинопатия','Тромбоз центральной вены сетчатки','Окклюзия центральной артерии сетчатки','Синдром сухого глаза','Кератомаляция'),
- ...W('Оториноларингология','easy','Ангина','Отит','Ринит','Гайморит','Насморк','Серная пробка','Ларингит','Фарингит'),
- ...W('Оториноларингология','medium','Синусит','Тонзиллит','Аденоиды','Полип носа','Искривление перегородки','Отосклероз','Хронический отит','Мастоидит','Лабиринтит'),
- ...W('Оториноларингология','hard','Болезнь Меньера','Нейросенсорная тугоухость','Холестеатома','Назофарингеальная карцинома','Синдром обструктивного апноэ','Паралич лицевого нерва','Травма гортани'),
- ...W('Дерматология','easy','Сыпь','Крапивница','Экзема','Псориаз','Акне','Дерматит','Родинка','Бородавка'),
- ...W('Дерматология','medium','Атопический дерматит','Себорейный дерматит','Контактный дерматит','Розацеа','Витилиго','Микоз','Лишай','Фурункул','Карбункул','Абсцесс кожи'),
- ...W('Дерматология','hard','Меланома','Базалиома','Плоскоклеточный рак кожи','Пузырчатка','Пемфигоид','Склеродермия','Красная волчанка','Синдром Стивенса — Джонсона','Токсический эпидермальный некролиз'),
- ...W('Педиатрия','easy','Новорождённый','Грудничок','Прививка','Корь','Краснуха','Ветрянка','Коклюш','Скарлатина'),
- ...W('Педиатрия','medium','Перинатальная энцефалопатия','Гипоксически-ишемическая энцефалопатия','Недоношенность','Желтуха новорождённых','Рахит','Диспепсия','Ацетонемический синдром','Синдром внезапной детской смерти'),
- ...W('Педиатрия','hard','Фетальный алкогольный синдром','Гемолитическая болезнь новорождённых','Синдром Рея','Болезнь Кавасаки','Муковисцидоз','Фенилкетонурия','Галактоземия','Адреногенитальный синдром'),
- ...W('Психиатрия','easy','Депрессия','Тревога','Стресс','Бессонница','Паническая атака','Фобия','Мания'),
- ...W('Психиатрия','medium','Шизофрения','Биполярное расстройство','Обсессивно-компульсивное расстройство','Посттравматическое стрессовое расстройство','Анорексия','Булимия','Соматоформное расстройство','Диссоциативное расстройство'),
- ...W('Психиатрия','hard','Кататония','Гебефрения','Паранойя','Парафрения','Сенестопатия','Аутизм','Синдром Аспергера','Синдром Туретта','Дисморфофобия','Клептомания'),
- ...W('Акушерство и гинекология','easy','Беременность','Роды','Плацента','Матка','Яичник','Месячные','Эклампсия','Токсикоз'),
- ...W('Акушерство и гинекология','medium','Эндометриоз','Предлежание плаценты','Отслойка плаценты','Внематочная беременность','Миома матки','Киста яичника','Поликистоз яичников','Молочница','Эрозия шейки матки'),
- ...W('Акушерство и гинекология','hard','Пузырный занос','Аденомиоз','Шеечная беременность','Преэклампсия','HELLP-синдром','Синдром Шихана','Синдром Ашермана','Гиперандрогения','Дисфункциональное маточное кровотечение'),
- ...W('Травматология и ортопедия','easy','Перелом','Вывих','Растяжение','Ушиб','Гипс','Костный мозоль','Сколиоз'),
- ...W('Травматология и ортопедия','medium','Остеомиелит','Артроз','Артрит','Плоскостопие','Кифоз','Лордоз','Остеохондроз','Межпозвоночная грыжа','Синдром запястного канала'),
- ...W('Травматология и ортопедия','hard','Остеопороз','Остеосаркома','Болезнь Пертеса','Болезнь Осгуда — Шлаттера','Синдром Рота','Коксартроз','Гонартроз','Асептический некроз головки бедренной кости'),
- ...W('Инфекционные болезни','easy','Грипп','ОРВИ','Ангина','Корь','Ветрянка','Краснуха','Гепатит','СПИД'),
- ...W('Инфекционные болезни','medium','Туберкулёз','Малярия','Дизентерия','Сальмонеллёз','Ботулизм','Столбняк','Бешенство','Бруцеллёз','Туляремия','Сибирская язва'),
- ...W('Инфекционные болезни','hard','ВИЧ-инфекция','Лихорадка Эбола','Лихорадка Денге','Лихорадка Западного Нила','Клещевой энцефалит','Болезнь Лайма','Геморрагическая лихорадка'),
- ...W('Онкология','easy','Опухоль','Рак','Метастаз','Биопсия','Химиотерапия','Лучевая терапия','Лейкоз'),
- ...W('Онкология','medium','Карцинома','Саркома','Лимфома','Меланома','Миелома','Гемобластоз','Онкомаркер','Паллиативная терапия'),
- ...W('Онкология','hard','Ходжкинская лимфома','Неходжкинская лимфома','Острый миелоидный лейкоз','Хронический лимфолейкоз','Опухоль Крукенберга','Паранеопластический синдром','Таргетная терапия'),
- ...W('Гематология','easy','Анемия','Гемоглобин','Тромбоцит','Лейкоцит','Эритроцит','Свёртываемость крови'),
- ...W('Гематология','medium','Железодефицитная анемия','В12-дефицитная анемия','Апластическая анемия','Гемофилия','Тромбофилия','Тромбоцитопения','Лейкоз','Лимфома','Миелома'),
- ...W('Гематология','hard','ДВС-синдром','Серповидноклеточная анемия','Талассемия','Гемолитическая анемия','Миелодиспластический синдром','Полицитемия','Эссенциальная тромбоцитемия','Миелофиброз'),
- ...W('Ревматология','easy','Артрит','Артроз','Боль в суставах','Остеохондроз','Подагра'),
- ...W('Ревматология','medium','Ревматоидный артрит','Системная красная волчанка','Анкилозирующий спондилит','Реактивный артрит','Псориатический артрит','Системная склеродермия','Синдром Шёгрена','Фибромиалгия'),
- ...W('Ревматология','hard','Смешанное заболевание соединительной ткани','Синдром Рейно','Узелковый полиартериит','Гранулематоз Вегенера','Болезнь Бехчета','Синдром Фелти','Антифосфолипидный синдром','Дерматомиозит'),
- ...W('Иммунология','easy','Иммунитет','Аллергия','Прививка','Антитело','Антиген','Вакцина'),
- ...W('Иммунология','medium','Иммунодефицит','Аутоиммунное заболевание','Гиперчувствительность','Толерантность','Цитокин','Интерферон','Иммуноглобулин'),
- ...W('Иммунология','hard','Первичный иммунодефицит','Тяжёлый комбинированный иммунодефицит','Синдром Ди Джорджи','Синдром Вискотта — Олдрича','Аутоиммунный лимфопролиферативный синдром','Анафилаксия','Сенсибилизация'),
- ...W('Микробиология','easy','Вирус','Бактерия','Грибок','Микроб','Антисептик','Стерилизация'),
- ...W('Микробиология','medium','Грамположительные бактерии','Грамотрицательные бактерии','Бактериофаг','Кокки','Бациллы','Спирохеты','Риккетсии','Микоплазмы'),
- ...W('Микробиология','hard','Эндотоксин','Экзотоксин','Оппортунистическая инфекция','Патогенность','Вирулентность','Конъюгация','Трансдукция','Трансформация','Микробиота','Биоплёнка'),
- ...W('Фармакология','easy','Антибиотик','Обезболивание','Таблетка','Сироп','Мази','Капли','Витамины'),
- ...W('Фармакология','medium','Бета-блокатор','Антикоагулянт','Диуретик','Ингибитор АПФ','Блокатор кальциевых каналов','Статин','Аспирин','Парацетамол','НПВС'),
- ...W('Фармакология','hard','Фармакокинетика','Фармакодинамика','Агонист рецептора','Антагонист рецептора','Период полувыведения','Биодоступность','Клиренс','Терапевтический индекс','Побочное действие','Лекарственное взаимодействие'),
- ...W('Лучевая диагностика','easy','Рентген','Контраст','УЗИ','КТ','МРТ','Флюорография'),
- ...W('Лучевая диагностика','medium','Гиперинтенсивный сигнал','Артефакт движения','Маммография','Ангиография','Сцинтиграфия','ПЭТ','Денситометрия'),
- ...W('Лучевая диагностика','hard','Диффузионно-взвешенное изображение','Магнитная восприимчивость','Контрастное усиление','Перфузия','Спектроскопия','Функциональная МРТ','Протонная МРТ-спектроскопия'),
- ...W('Лабораторная диагностика','easy','Гемоглобин','Лейкоцитоз','СОЭ','Анализ крови','Анализ мочи','Биохимия'),
- ...W('Лабораторная диагностика','medium','Ретикулоцит','Коагулограмма','Гематокрит','Тромбоциты','Фибриноген','АЛТ','АСТ','Билирубин','Креатинин','Мочевина'),
- ...W('Лабораторная диагностика','hard','Гипербилирубинемия','Прокальцитонин','D-димер','Тропонин','Мозговой натрийуретический пептид','С-реактивный белок','Антистрептолизин-О','Ревматоидный фактор','Антинуклеарные антитела'),
- ...W('Анестезиология и реаниматология','easy','Наркоз','ИВЛ','Реанимация','Интубация','Катетер','Монитор'),
- ...W('Анестезиология и реаниматология','medium','Спинальная анестезия','Эпидуральная анестезия','Общая анестезия','Местная анестезия','Седация','Дефибрилляция','Кардиоверсия'),
- ...W('Анестезиология и реаниматология','hard','Искусственная гипотермия','Экстракорпоральная мембранная оксигенация','Полиорганная недостаточность','Септический шок','Гемодинамический мониторинг','Острый респираторный дистресс-синдром','Плазмаферез'),
- ...W('Стоматология','easy','Кариес','Пломба','Зуб','Десна','Протез','Брекеты'),
- ...W('Стоматология','medium','Пульпит','Периодонтит','Пародонтит','Гингивит','Стоматит','Флюс','Альвеолит'),
- ...W('Стоматология','hard','Периодонтоз','Киста зуба','Гранулёма','Остеомиелит челюсти','Одонтома','Адентия','Имплантация','Ортодонтия'),
- ...W('Генетика','easy','Ген','Хромосома','ДНК','РНК','Мутация','Наследственность'),
- ...W('Генетика','medium','Кариотип','Геном','Аутосомно-доминантное наследование','Аутосомно-рецессивное наследование','Сцепленное с полом наследование','Гетерозигота','Гомозигота'),
- ...W('Генетика','hard','Мозаицизм','Хромосомная аберрация','Трисомия','Моносомия','Полиплоидия','Пенетрантность','Экспрессивность','Генетический скрининг','Пренатальная диагностика'),
- ...W('Физиология','easy','Дыхание','Кровообращение','Пищеварение','Обмен веществ','Пульс','Давление'),
- ...W('Физиология','medium','Гомеостаз','Рефлекс','Возбудимость','Проводимость','Сократимость','Лабильность','Торможение','Возбуждение'),
- ...W('Физиология','hard','Потенциал действия','Потенциал покоя','Синаптическая передача','Нейромедиатор','Реполяризация','Деполяризация','Гиперполяризация','Рефрактерность'),
- ...W('Скорая помощь','easy','Вызов','Скорая','Носилки','Шина','Жгут','Повязка','Обезболивание'),
- ...W('Скорая помощь','medium','СЛР','ИВЛ','Дефибрилляция','ЭКГ','Катетеризация','Интубация','Триаж'),
- ...W('Скорая помощь','hard','Политрамва','Кома','Шок','Анафилаксия','Отёк Квинке','Гипогликемическая кома','Гипергликемическая кома','Эпилептический статус'),
- ...W('Токсикология','easy','Отравление','Токсикоз','Антидот','Промывание желудка','Яд'),
- ...W('Токсикология','medium','Отравление угарным газом','Отравление алкоголем','Отравление грибами','Отравление лекарствами','Отравление тяжёлыми металлами','Наркотическая передозировка'),
- ...W('Токсикология','hard','Метгемоглобинемия','Холинэргический криз','Антихолинэргический синдром','Серотониновый синдром','Злокачественная гипертермия','Токсический гепатит','Токсическая нефропатия'),
- ...W('Профпатология','easy','Пыль','Шум','Вибрация','Переохлаждение','Перегрев','Отравление на производстве'),
- ...W('Профпатология','medium','Силикоз','Асбестоз','Пневмокониоз','Вибрационная болезнь','Профессиональная тугоухость','Лучевая болезнь'),
- ...W('Профпатология','hard','Бериллиоз','Антракоз','Биссиноз','Хроническая лучевая болезнь','Кессонная болезнь','Высотная болезнь','Декомпрессионная болезнь')
-];
-
-let audioCtx=null;
-function ac(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return audioCtx}
-function beep(freq,dur,type,gain){
-  if(!$('soundOn').checked)return;
-  const c=ac();if(!c)return;
-  try{
-    const o=c.createOscillator(),g=c.createGain();
-    o.type=type||'sine';o.frequency.value=freq;
-    g.gain.setValueAtTime(gain||0.15,c.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+dur);
-    o.connect(g);g.connect(c.destination);
-    o.start();o.stop(c.currentTime+dur);
-  }catch(e){}
-}
-function sCorrect(){beep(660,.12,'sine',.15);setTimeout(()=>beep(880,.18,'sine',.15),90)}
-function sSkip(){beep(220,.18,'sawtooth',.1)}
-function sTick(){beep(1200,.04,'square',.05)}
-function sEnd(){beep(440,.3,'square',.12);setTimeout(()=>beep(330,.3,'square',.12),250);setTimeout(()=>beep(220,.5,'square',.12),500)}
-function speak(text){
-  if(!$('voiceOn').checked||!window.speechSynthesis)return;
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.rate=.95;speechSynthesis.speak(u)}catch(e){}
-}
-
-const categories=[...new Set(words.map(w=>w[0]))];
-let selected=new Set(categories);
-let seconds=60,teams=['Анатомы','Хирурги'],scores=[0,0],turn=0,round=1,left=60,correct=0,skipped=0,deck=[],index=0,tick=null,skippedWords=[];
-let gameMode='duel',currentWords5=[],word5State=[],total5=0,round5=1;
-let leaderboard={};
-try{leaderboard=JSON.parse(localStorage.getItem('medicalAliasLeaderboard')||'{}')}catch(e){}
-const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-
-function renderCats(){
-  const box=$('categories');box.innerHTML='';
-  categories.forEach(c=>{
-    const b=document.createElement('button');
-    b.className='chip'+(selected.has(c)?' on':'');
-    b.textContent=c;
-    b.onclick=()=>{selected.has(c)?selected.delete(c):selected.add(c);b.classList.toggle('on');updLabel()};
-    box.appendChild(b);
-  });
-  updLabel();
-}
-function updLabel(){
-  const all=selected.size===categories.length;
-  $('allCats').textContent=all?'Снять выбор со всех':'Выбрать все';
-  $('catCount').textContent='('+selected.size+'/'+categories.length+')';
-}
-renderCats();
-$('allCats').onclick=()=>{const all=selected.size!==categories.length;selected=all?new Set(categories):new Set();renderCats()};
-$('durations').querySelectorAll('button').forEach(b=>b.onclick=()=>{seconds=+b.dataset.time;$('durations').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
-$('mode').onchange=()=>{
-  const solo=$('mode').value==='solo5';
-  $('team2Label').style.display=solo?'none':'block';
-  $('team1Label').textContent=solo?'Команда':'Команда 1';
-  document.querySelector('.grid2').style.gridTemplateColumns=solo?'1fr':'1fr 1fr';
-};
-const SCREENS=['setup','play','play5','between','finish','historyScreen','leaderScreen'];
-function view(id){SCREENS.forEach(x=>$(x).classList.toggle('hidden',x!==id))}
-function stop(){if(tick){clearInterval(tick);tick=null}}
-function showClock(){$('timer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');$('bar').style.width=(left/seconds*100)+'%';$('timer').style.color=(left<=10&&left>0)?'var(--red)':''}
-function showClock5(){$('timer5').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');$('bar5').style.width=(left/seconds*100)+'%';$('timer5').style.color=(left<=10&&left>0)?'var(--red)':''}
-function update(){for(let i=0;i<2;i++){$('score'+i).textContent=scores[i];$('label'+i).textContent=teams[i];$('box'+i).classList.toggle('active',i===turn)}$('turnName').textContent='Ход: '+teams[turn];$('round').textContent='Раунд '+round;$('stats').textContent='Угадано: '+correct+' · Пропущено: '+skipped}
-function filteredWords(){return words.filter(w=>selected.has(w[0])&&($('level').value==='all'||w[1]===$('level').value))}
-function nextCard(){if(index>=deck.length){deck=shuffle(filteredWords());index=0}if(!deck.length){endTurn();return}const w=deck[index++];$('cat').textContent=w[0].toUpperCase();$('word').textContent=w[2];update();if($('autoVoice').checked)speak(w[2])}
-function startTurn(){
-  left=seconds;correct=0;skipped=0;skippedWords=[];deck=shuffle(filteredWords());index=0;
-  if(!deck.length){alert('Выбери хотя бы одну категорию или уровень.');view('setup');return}
-  update();nextCard();showClock();view('play');stop();
-  tick=setInterval(()=>{left--;showClock();if(left<=10&&left>0)sTick();if(left<=0){sEnd();endTurn()}},1000);
-}
-function endTurn(){
-  stop();recordBest('duel',teams[turn],correct);
-  $('betweenTitle').textContent='Раунд завершён';
-  $('betweenText').textContent=teams[turn]+': правильных ответов — '+correct+', пропусков — '+skipped+'.';
-  const box=$('skippedBox'),cont=$('skippedWords');
-  box.querySelector('strong').textContent='Пропущенные слова:';cont.innerHTML='';
-  if(skippedWords.length){box.classList.remove('hidden');skippedWords.forEach(w=>{const s=document.createElement('span');s.className='sk';s.textContent=w;cont.appendChild(s)})}else box.classList.add('hidden');
-  $('next').textContent='Ход команды «'+teams[1-turn]+'» →';$('finishNow').textContent='Завершить игру';view('between');
-}
-function startTurn5(){
-  const pool=filteredWords();
-  if(pool.length<5){alert('Нужно минимум 5 слов в выбранных категориях.');view('setup');return}
-  currentWords5=shuffle(pool).slice(0,5);word5State=['untouched','untouched','untouched','untouched','untouched'];
-  left=seconds;$('teamName5').textContent=teams[0];$('round5').textContent='Раунд '+round5;
-  renderGrid5();updateStats5();showClock5();view('play5');stop();
-  tick=setInterval(()=>{left--;showClock5();if(left<=10&&left>0)sTick();if(left<=0){sEnd();endTurn5()}},1000);
-}
-function renderGrid5(){
-  const g=$('grid5');g.innerHTML='';
-  currentWords5.forEach((w,i)=>{
-    const card=document.createElement('div');card.className='word5 untouched';
-    card.innerHTML='<div class="w-cat">'+w[0].toUpperCase()+'</div><div class="w-text">'+w[2]+'</div><div class="w-btns"><button class="success" data-i="'+i+'" data-act="ok">✓</button><button class="danger" data-i="'+i+'" data-act="no">✗</button></div>';
-    g.appendChild(card);
-    if($('autoVoice').checked&&i===0)speak(w[2]);
-  });
-  g.querySelectorAll('button').forEach(b=>{b.onclick=()=>mark5(+b.dataset.i,b.dataset.act)});
-}
-function mark5(i,act){
-  if(word5State[i]!=='untouched')return;
-  word5State[i]=act==='ok'?'guessed':'skipped';
-  act==='ok'?sCorrect():sSkip();
-  const card=$('grid5').children[i];card.classList.remove('untouched');card.classList.add(word5State[i]);
-  card.querySelector('.w-btns').innerHTML='<div class="w-mark">'+(act==='ok'?'✓':'✗')+'</div>';
-  updateStats5();
-  if($('autoVoice').checked){const ni=word5State.indexOf('untouched');if(ni>=0)speak(currentWords5[ni][2])}
-}
-function updateStats5(){const g=word5State.filter(s=>s==='guessed').length,k=word5State.filter(s=>s==='skipped').length;$('stats5').textContent='✓ '+g+' · ✗ '+k}
-function endTurn5(){
-  stop();word5State=word5State.map(s=>s==='untouched'?'skipped':s);
-  const guessed=word5State.filter(s=>s==='guessed').length;total5+=guessed;recordBest('solo5',teams[0],guessed);
-  $('betweenTitle').textContent='Раунд завершён';
-  $('betweenText').textContent='Угадано '+guessed+' из 5. Всего очков: '+total5+'.';
-  const box=$('skippedBox'),cont=$('skippedWords');
-  box.querySelector('strong').textContent='Результат раунда:';cont.innerHTML='';
-  currentWords5.forEach((w,i)=>{
-    const s=document.createElement('span');s.className='sk';
-    if(word5State[i]==='guessed')s.style.background='#0e3a2a';
-    else if(word5State[i]==='skipped')s.style.background='#3a1620';
-    s.textContent=(word5State[i]==='guessed'?'✓ ':word5State[i]==='skipped'?'✗ ':'— ')+w[2];cont.appendChild(s);
-  });
-  box.classList.remove('hidden');$('next').textContent='Ещё 5 слов →';$('finishNow').textContent='Завершить игру';view('between');
-}
-function recordBest(mode,teamName,score){
-  if(!leaderboard[mode])leaderboard[mode]={};
-  if(leaderboard[mode][teamName]===undefined||score>leaderboard[mode][teamName]){
-    leaderboard[mode][teamName]=score;
-    try{localStorage.setItem('medicalAliasLeaderboard',JSON.stringify(leaderboard))}catch(e){}
-  }
-}
-function renderLeaderboard(){
-  const cont=$('lbContent');cont.innerHTML='';
-  [{key:'solo5',title:'5 слов подряд'},{key:'duel',title:'Две команды (лучший раунд)'}].forEach(m=>{
-    const section=document.createElement('div');section.className='lb-section';
-    const h=document.createElement('h3');h.textContent=m.title.toUpperCase();section.appendChild(h);
-    const entries=Object.entries(leaderboard[m.key]||{}).sort((a,b)=>b[1]-a[1]);
-    if(!entries.length){const empty=document.createElement('p');empty.className='muted center tiny';empty.textContent='Пока никто не играл в этом режиме.';section.appendChild(empty)}
-    else{entries.forEach((e,idx)=>{const row=document.createElement('div');row.className='lb-row';row.innerHTML='<div class="rank">'+(idx+1)+'</div><div class="name">'+e[0]+'</div><div class="score">'+e[1]+'</div>';section.appendChild(row)})}
-    cont.appendChild(section);
-  });
-}
-function saveGame(){
-  try{const h=JSON.parse(localStorage.getItem('medicalAliasHistory')||'[]');h.unshift({date:Date.now(),teams:[...teams],scores:[...scores],mode:gameMode});localStorage.setItem('medicalAliasHistory',JSON.stringify(h.slice(0,20)))}catch(e){}
-}
-function renderHistory(){
-  const h=JSON.parse(localStorage.getItem('medicalAliasHistory')||'[]');const box=$('historyList');
-  if(!h.length){box.innerHTML='<p class="muted center">Игр пока нет — сыграй первую!</p>';return}
-  box.innerHTML='';
-  h.forEach(g=>{
-    const d=new Date(g.date);const row=document.createElement('div');row.className='hist-row';
-    const dateStr=d.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-    const modeStr=g.mode==='solo5'?'5 слов':'2 команды';
-    row.innerHTML='<div><div class="names">'+g.teams[0]+' — '+g.teams[1]+'</div><div class="names">'+dateStr+' · '+modeStr+'</div></div><div class="sc">'+g.scores[0]+' : '+g.scores[1]+'</div>';
-    box.appendChild(row);
-  });
-}
-function exportWords(){
-  const data=words.map(w=>({category:w[0],level:w[1],word:w[2]}));
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob);const a=document.createElement('a');
-  a.href=url;a.download='medical-alias-words.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-function finish(){
-  stop();
-  if(gameMode==='solo5'){
-    const teamName=teams[0];const best=(leaderboard.solo5&&leaderboard.solo5[teamName])||0;
-    $('winner').textContent='Команда «'+teamName+'» — '+total5+' очков';
-    $('final0').textContent=teamName;$('final1').textContent='Личный рекорд';
-    $('fscore0').textContent=total5;$('fscore1').textContent=best;view('finish');return;
-  }
-  saveGame();
-  $('final0').textContent=teams[0];$('final1').textContent=teams[1];
-  $('fscore0').textContent=scores[0];$('fscore1').textContent=scores[1];
-  $('winner').textContent=scores[0]===scores[1]?'Ничья! 🤝':'Победила команда «'+teams[scores[0]>scores[1]?0:1]+'»!';
-  view('finish');
-}
-$('start').onclick=()=>{
-  if(!selected.size){alert('Выбери хотя бы одну категорию.');return}
-  gameMode=$('mode').value;
-  if(gameMode==='solo5'){teams=[$('team1').value.trim()||'Команда'];total5=0;round5=1;startTurn5()}
-  else{teams=[$('team1').value.trim()||'Команда 1',$('team2').value.trim()||'Команда 2'];scores=[0,0];turn=0;round=1;startTurn()}
-};
-$('correct').onclick=()=>{sCorrect();scores[turn]++;correct++;nextCard()};
-$('skip').onclick=()=>{sSkip();skippedWords.push($('word').textContent);skipped++;nextCard()};
-$('end').onclick=endTurn;$('end5').onclick=endTurn5;
-$('next').onclick=()=>{if(gameMode==='solo5'){round5++;startTurn5()}else{turn=1-turn;if(turn===0)round++;startTurn()}};
-$('finishNow').onclick=finish;
-$('again').onclick=()=>{stop();view('setup')};
-$('exportBtn').onclick=exportWords;
-$('historyBtn').onclick=()=>{renderHistory();view('historyScreen')};
-$('backFromHist').onclick=()=>view('setup');
-$('clearHistory').onclick=()=>{if(confirm('Очистить историю игр?')){localStorage.removeItem('medicalAliasHistory');renderHistory()}};
-$('leaderBtn').onclick=()=>{renderLeaderboard();view('leaderScreen')};
-$('backFromLb').onclick=()=>view('setup');
-$('clearLb').onclick=()=>{if(confirm('Очистить табло лидеров?')){leaderboard={};localStorage.removeItem('medicalAliasLeaderboard');renderLeaderboard()}};
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').style.display='block'});
-$('installBtn').onclick=()=>{if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;$('installBtn').style.display='none'})};
-})();
-</script>
-</body>
-</html>
+  <div class="between-icon">🏆</div>
+  <h2 style="justify-content:center;font-size:20px;color:var(--text);text-transform:none">Игра завершена!</h2>
+  <div class="winner-banner" id="winner"></div>
+  <div class="scores">
+    <div class="card scorebox"><div class="tname" id="final0"></div><div class="num" id="fscore0">0</div></div>
+    <div class="card scorebox"><div class="tname" id="final1"></div><div class="num" id="fscore1">0</div></div>
+  </div>
+  <button type="button" class="primary full
